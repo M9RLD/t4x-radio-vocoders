@@ -13,7 +13,7 @@ A module isn't an app: it installs only next to RadioHead ([docs/apps.md](https:
 
 ## The feed
 
-Every push to `main` builds every module and publishes one feed at **https://marrold.github.io/t4x-radio-vocoders/index.json**. It isn't in the official app feed. To install a module:
+Every push to `main` builds every module and publishes one feed at **https://m9rld.github.io/t4x-radio-vocoders/index.json**. It isn't in the official app feed. To install a module:
 
 1. Install RadioHead.
 2. On the phone, add the feed's address under Settings, Apps, Feeds, or on the web setup page's Apps page.

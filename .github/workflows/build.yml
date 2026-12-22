@@ -116,5 +116,5 @@ jobs:
         run: |
           m=${GITHUB_REF_NAME%-v*}; v=${GITHUB_REF_NAME##*-v}
           gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "$m $v" \
-            --notes "$m $v, a module of RadioHead. Install it from the feed, https://marrold.github.io/t4x-radio-vocoders/index.json, or copy the package to the phone and run t48-app install on it." \
+            --notes "$m $v, a module of RadioHead. Install it from the feed, https://m9rld.github.io/t4x-radio-vocoders/index.json, or copy the package to the phone and run t48-app install on it." \
             "site/$m-$v.t48app"

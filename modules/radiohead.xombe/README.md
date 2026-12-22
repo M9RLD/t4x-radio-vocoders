@@ -8,7 +8,7 @@ It's a module, not an app: it installs only next to RadioHead ([docs/apps.md](ht
 
 ## The feed
 
-It's in this repository's feed, **https://marrold.github.io/t4x-radio-vocoders/index.json** ([README](../../README.md#the-feed)), not the official app feed. To install:
+It's in this repository's feed, **https://m9rld.github.io/t4x-radio-vocoders/index.json** ([README](../../README.md#the-feed)), not the official app feed. To install:
 
 1. Install RadioHead.
 2. On the phone, add the feed's address under Settings, Apps, Feeds, or on the web setup page's Apps page.

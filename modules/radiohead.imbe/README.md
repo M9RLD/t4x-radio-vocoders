@@ -10,7 +10,7 @@ It's a module, not an app: it installs only next to RadioHead ([docs/apps.md](ht
 
 ## The feed
 
-It's in this repository's feed, **https://marrold.github.io/t4x-radio-vocoders/index.json** ([README](../../README.md#the-feed)). Add the feed on the phone, then install IMBE (mbelib-neo) from RadioHead's page, or `t48-app install radiohead.imbe` over SSH.
+It's in this repository's feed, **https://m9rld.github.io/t4x-radio-vocoders/index.json** ([README](../../README.md#the-feed)). Add the feed on the phone, then install IMBE (mbelib-neo) from RadioHead's page, or `t48-app install radiohead.imbe` over SSH.
 
 ## The codec
 
