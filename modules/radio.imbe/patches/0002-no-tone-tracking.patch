@@ -1,0 +1,15 @@
+diff --git a/src/imbe/imbe7200x4400_enc.c b/src/imbe/imbe7200x4400_enc.c
+index 24fa6ac..cde68b9 100644
+--- a/src/imbe/imbe7200x4400_enc.c
++++ b/src/imbe/imbe7200x4400_enc.c
+@@ -592,8 +592,8 @@ imbe_encode(mbe_imbe4400_encoder* enc, const float* samples, char imbe_d[88], mb
+         return status;
+     }
+     struct mbe_tone_detection tone;
+-    status = mbe_tone_track(&enc->tones, enc->fe.fft,
+-                            mbe_analysis_span(&enc->fe.analysis, MBE_TONE_SPAN, MBE_TONE_OFFSET), &tone);
++    memset(&tone, 0, sizeof tone);
++    status = 0;
+     if (status < 0) {
+         return status;
+     }

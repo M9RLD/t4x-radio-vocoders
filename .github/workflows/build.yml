@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Builds every module in modules/ against a published SDK of the firmware (each
+# fetches and patches what it needs, such as xombe), tests each on this PC
+# (make test) and packs them into one feed. On main the feed (index.json, the
+# packages and a page) is published on GitHub Pages. A tag MODULE-vVERSION, such
+# as radio.xombe-v0.2.1, puts that module's package on a GitHub release.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['*-v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # sdk-latest is rolling; put a firmware release tag (v...) here to pin one
+  SDK_TAG: sdk-latest
+  SDK_URL: https://github.com/M0LTE/yealink-t48s/releases/download
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Which SDK
+        run: |
+          mkdir -p .sdk
+          curl -fsSL -o .sdk/t48s-sdk.tar.gz.sha256 "$SDK_URL/$SDK_TAG/t48s-sdk.tar.gz.sha256"
+          cat .sdk/t48s-sdk.tar.gz.sha256
+
+      - name: SDK cache
+        uses: actions/cache@v4
+        with:
+          path: .sdk/t48s-sdk.tar.gz
+          key: sdk-${{ hashFiles('.sdk/t48s-sdk.tar.gz.sha256') }}
+
+      - name: SDK
+        run: |
+          [ -f .sdk/t48s-sdk.tar.gz ] || curl -fsSL -o .sdk/t48s-sdk.tar.gz "$SDK_URL/$SDK_TAG/t48s-sdk.tar.gz"
+          (cd .sdk && sha256sum -c t48s-sdk.tar.gz.sha256)
+          tar -C "$RUNNER_TEMP" -xzf .sdk/t48s-sdk.tar.gz
+          "$RUNNER_TEMP/t48s-sdk/relocate-sdk.sh" >/dev/null
+          echo "SDK $(cat "$RUNNER_TEMP/t48s-sdk/share/t48/VERSION"), API level $(cat "$RUNNER_TEMP/t48s-sdk/share/t48/api")"
+          echo "T48_SDK=$RUNNER_TEMP/t48s-sdk" >> "$GITHUB_ENV"
+
+      - name: Tag and version agree
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          m=${GITHUB_REF_NAME%-v*}
+          [ -f "modules/$m/manifest.json" ] || { echo "no module $m"; exit 1; }
+          v=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["version"])' "modules/$m/manifest.json")
+          [ "$GITHUB_REF_NAME" = "$m-v$v" ] || { echo "tag $GITHUB_REF_NAME, $m's manifest.json $v"; exit 1; }
+
+      - name: Build
+        run: make all tools
+
+      - name: Test
+        run: make test
+
+      - name: Package and feed
+        run: make feed
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feed-${{ github.sha }}
+          path: |
+            site/
+            modules/*/build/arm/tools/
+          retention-days: 14
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref_name == 'main'
+        with:
+          path: site/
+
+  pages:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref_name == 'main'
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: feed-${{ github.sha }}
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          m=${GITHUB_REF_NAME%-v*}; v=${GITHUB_REF_NAME##*-v}
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "$m $v" \
+            --notes "$m $v, a module of RadioHead. Install it from the feed, https://marrold.github.io/t4x-radio-vocoders/index.json, or copy the package to the phone and run t48-app install on it." \
+            "site/$m-$v.t48app"

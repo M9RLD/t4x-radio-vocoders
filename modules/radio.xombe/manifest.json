@@ -1,0 +1,18 @@
+{
+  "id": "radio.xombe",
+  "name": "AMBE (xombe)",
+  "version": "0.2.1",
+  "description": "DMR's and D-STAR's AMBE in software, with xombe, for the Radio app: DMR, YSF and D-STAR without a vocoder stick",
+  "api": 9,
+  "exec": "radio.xombe",
+  "module_of": "radio",
+  "category": "Radio",
+  "permissions": [],
+  "settings": [
+    { "key": "fast", "label": "Fast DMR encoder", "type": "bool", "default": true,
+      "hint": "Open-loop quantiser: about a third less CPU, worse sound. DMR and YSF only" },
+    { "key": "ns", "label": "Noise suppression", "type": "bool", "default": true,
+      "hint": "Cleans background noise from what you send" }
+  ],
+  "radio": { "role": "codec", "protocol": 1, "codecs": ["dmr-ambe", "dstar-ambe"] }
+}

@@ -1,0 +1,19 @@
+diff --git a/src/dsp/q15ops.h b/src/dsp/q15ops.h
+index 4e6c0f3..21b0f48 100644
+--- a/src/dsp/q15ops.h
++++ b/src/dsp/q15ops.h
+@@ -119,7 +119,14 @@ static inline uint32_t q15_pack_lsl1(uint32_t a, uint32_t b)
+ 
+ static inline uint32_t q15_rbit(uint32_t x)
+ {
++#if __ARM_ARCH >= 7 || defined(__ARM_ARCH_6T2__)
+     return __rbit(x);
++#else
++    x = ((x >> 1) & 0x55555555u) | ((x & 0x55555555u) << 1);
++    x = ((x >> 2) & 0x33333333u) | ((x & 0x33333333u) << 2);
++    x = ((x >> 4) & 0x0F0F0F0Fu) | ((x & 0x0F0F0F0Fu) << 4);
++    return __builtin_bswap32(x);
++#endif
+ }
+ 
+ /* per-half unsigned max (USUB16 then SEL on its GE bits) */
