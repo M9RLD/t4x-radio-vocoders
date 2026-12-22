@@ -1,13 +1,13 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# test.sh BUILD TOP: the module on this PC, as Radio runs it. xcheck: xombe's frames
-# are Radio's. Then each codec and setting through xbench: test audio encoded
+# test.sh BUILD TOP: the module on this PC, as RadioHead runs it. xcheck: xombe's frames
+# are RadioHead's. Then each codec and setting through xbench: test audio encoded
 # by the module, the frames decoded by it, every answer well formed, and the
 # speech back at about the level it went in.
 set -eu
 o=$1
 top=$2
-x=$o/host/radio.xombe/radio.xombe
+x=$o/host/radiohead.xombe/radiohead.xombe
 t=$o/test
 mkdir -p $t
 $o/host/tools/xcheck

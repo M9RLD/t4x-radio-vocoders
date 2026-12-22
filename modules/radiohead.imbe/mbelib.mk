@@ -48,7 +48,7 @@ $(O)/mbelib-host/libmbe.a: $(MBELIB_STAMP)
 $(O)/LICENSE.mbelib-neo: $(MBELIB_STAMP)
 	cp $(MBELIB)/LICENSE $@
 $(O)/NOTICE.mbelib-neo: $(MBELIB_STAMP)
-	{ echo "radio.imbe is built with mbelib-neo $(MBELIB_COMMIT)"; \
+	{ echo "radiohead.imbe is built with mbelib-neo $(MBELIB_COMMIT)"; \
 	  echo "($(MBELIB_URL)), GPL-2.0-or-later, and its FFT, pffft-neo."; \
 	  echo "The source of this build is published beside the package in the feed."; echo; \
 	  echo "== mbelib's original ISC notice"; cat $(MBELIB)/LICENSES/ISC.txt; echo; \
@@ -59,10 +59,10 @@ $(O)/NOTICE.mbelib-neo: $(MBELIB_STAMP)
 # mbelib-neo's CMake takes with -DFETCHCONTENT_SOURCE_DIR_MBELIB_PFFFT=DIR;
 # MBELIB_CMAKE_EXTRA passes it)
 source: $(O)/mbelib-arm/libmbe.a
-	mkdir -p $(O)/src-tmp/radio.imbe-$(VERSION)
-	tar -C . --exclude=./build -cf - . | tar -C $(O)/src-tmp/radio.imbe-$(VERSION) -xf -
-	tar -C $(O) --exclude=.git -cf - mbelib | tar -C $(O)/src-tmp/radio.imbe-$(VERSION) -xf -
-	cp -r $(O)/mbelib-arm/_deps/mbelib_pffft-src $(O)/src-tmp/radio.imbe-$(VERSION)/pffft-neo
-	tar -C $(O)/src-tmp --sort=name --mtime=@0 --owner=0 --group=0 -czf $(O)/radio.imbe-$(VERSION)-source.tar.gz radio.imbe-$(VERSION)
+	mkdir -p $(O)/src-tmp/radiohead.imbe-$(VERSION)
+	tar -C . --exclude=./build -cf - . | tar -C $(O)/src-tmp/radiohead.imbe-$(VERSION) -xf -
+	tar -C $(O) --exclude=.git -cf - mbelib | tar -C $(O)/src-tmp/radiohead.imbe-$(VERSION) -xf -
+	cp -r $(O)/mbelib-arm/_deps/mbelib_pffft-src $(O)/src-tmp/radiohead.imbe-$(VERSION)/pffft-neo
+	tar -C $(O)/src-tmp --sort=name --mtime=@0 --owner=0 --group=0 -czf $(O)/radiohead.imbe-$(VERSION)-source.tar.gz radiohead.imbe-$(VERSION)
 	rm -rf $(O)/src-tmp
 .PHONY: source

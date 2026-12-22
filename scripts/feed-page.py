@@ -25,7 +25,7 @@ print(f"""<!doctype html><meta charset="utf-8"><title>Vocoders for RadioHead</ti
 <p>A feed for the yealink-t4x-linux firmware: codec modules for the RadioHead app, so it can do digital
 voice modes without a vocoder device. To use one, install RadioHead, add the address of this page's
 <a href="index.json">index.json</a> on the phone under Settings, Apps, Feeds, then install the module
-from RadioHead's page. Modules need firmware with app API level 9.</p>
+from RadioHead's page. Modules need firmware with app API level 13.</p>
 <p>Source: <a href="https://github.com/marrold/t4x-radio-vocoders">marrold/t4x-radio-vocoders</a>.
 Updated {html.escape(feed["generated"])}.</p>
 {"".join(rows)}""")

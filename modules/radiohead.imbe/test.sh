@@ -6,7 +6,7 @@
 set -eu
 o=$1
 top=$2
-x=$o/host/radio.imbe/radio.imbe
+x=$o/host/radiohead.imbe/radiohead.imbe
 t=$o/test
 mkdir -p $t
 python3 $top/scripts/testsignal.py $t/in.raw

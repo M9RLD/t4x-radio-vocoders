@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# radio.imbe, a codec module of RadioHead: P25 Phase 1's IMBE in software, with
+# radiohead.imbe, a codec module of RadioHead: P25 Phase 1's IMBE in software, with
 # mbelib-neo (GPL-2.0-or-later). mbelib-neo isn't kept here: mbelib.mk clones
 # it at a pinned commit and applies patches/. Its licence and notices go beside
 # the program. Needs T48_SDK, git, cmake and python3. The feed is made by the
 # top-level Makefile, from every module in modules/.
-#   make            build/arm/radio.imbe for the phone, build/host/radio.imbe for the simulator
+#   make            build/arm/radiohead.imbe for the phone, build/host/radiohead.imbe for the simulator
 #   make test       an encode-decode run on this PC
-#   make package    build/radio.imbe-VERSION.t48app
-#   make source     build/radio.imbe-VERSION-source.tar.gz, the source of this build
+#   make package    build/radiohead.imbe-VERSION.t48app
+#   make source     build/radiohead.imbe-VERSION-source.tar.gz, the source of this build
 #   make tools      xbench, for the phone and this PC
-APP = radio.imbe
+APP = radiohead.imbe
 SRC = imbemod.c
 EXTRA = $(O)/LICENSE.mbelib-neo $(O)/NOTICE.mbelib-neo
 VERSION := $(shell python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')

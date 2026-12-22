@@ -1,8 +1,8 @@
 # IMBE (mbelib-neo), a module of RadioHead
 
-`radio.imbe` is a codec module for the RadioHead app on the [yealink-t4x-linux](https://github.com/yealink-t4x-linux/yealink-t4x-linux) firmware. It does P25 Phase 1's IMBE in software, encoding and decoding, with [mbelib-neo](https://github.com/arancormonk/mbelib-neo).
+`radiohead.imbe` is a codec module for the RadioHead app on the [yealink-t4x-linux](https://github.com/yealink-t4x-linux/yealink-t4x-linux) firmware. It does P25 Phase 1's IMBE in software, encoding and decoding, with [mbelib-neo](https://github.com/arancormonk/mbelib-neo).
 
-It's a module, not an app: it installs only next to RadioHead ([docs/apps.md](https://github.com/yealink-t4x-linux/yealink-t4x-linux/blob/main/docs/apps.md#modules) in the firmware repo). It needs firmware with app API level 9.
+It's a module, not an app: it installs only next to RadioHead ([docs/apps.md](https://github.com/yealink-t4x-linux/yealink-t4x-linux/blob/main/docs/apps.md#modules) in the firmware repo). It needs firmware with app API level 13.
 
 **RadioHead has no P25 mode yet.** It ignores codec names it doesn't know, so until it has one, this module installs but nothing uses it. YSF's Voice Wide carries full-rate IMBE too, and RadioHead doesn't play that yet either.
 
@@ -10,7 +10,7 @@ It's a module, not an app: it installs only next to RadioHead ([docs/apps.md](ht
 
 ## The feed
 
-It's in this repository's feed, **https://marrold.github.io/t4x-radio-vocoders/index.json** ([README](../../README.md#the-feed)). Add the feed on the phone, then install IMBE (mbelib-neo) from RadioHead's page, or `t48-app install radio.imbe` over SSH.
+It's in this repository's feed, **https://marrold.github.io/t4x-radio-vocoders/index.json** ([README](../../README.md#the-feed)). Add the feed on the phone, then install IMBE (mbelib-neo) from RadioHead's page, or `t48-app install radiohead.imbe` over SSH.
 
 ## The codec
 

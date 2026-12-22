@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-/* xcheck: are xombe's 9-byte frames the ones Radio sends and expects? Radio's
+/* xcheck: are xombe's 9-byte frames the ones RadioHead sends and expects? RadioHead's
  * silence frames (dmr.c, dstar.c: what a DVSI chip makes, at DMR's rate 33
  * and D-STAR's 2400+1200) go through xombe's decoders, which must find them
  * error-free; the same frames with their bytes or bits in the other order
- * must not be. Then xombe's own encoder's silence, beside Radio's.
+ * must not be. Then xombe's own encoder's silence, beside RadioHead's.
  * Exit status 0 if all agree. */
 #include <stdint.h>
 #include <stdio.h>
@@ -49,11 +49,11 @@ int main(void)
 {
     int ok = 1;
     uint8_t by[9], bi[9];
-    ok &= check("Radio's DMR silence", XOMBE_DMR, dmr_silence, 1);
+    ok &= check("RadioHead's DMR silence", XOMBE_DMR, dmr_silence, 1);
     flip(dmr_silence, by, bi);
     ok &= check("  its bytes reversed", XOMBE_DMR, by, 0);
     ok &= check("  each byte's bits reversed", XOMBE_DMR, bi, 0);
-    ok &= check("Radio's D-STAR silence", XOMBE_DSTAR, ds_silence, 1);
+    ok &= check("RadioHead's D-STAR silence", XOMBE_DSTAR, ds_silence, 1);
     flip(ds_silence, by, bi);
     ok &= check("  its bytes reversed", XOMBE_DSTAR, by, 0);
     ok &= check("  each byte's bits reversed", XOMBE_DSTAR, bi, 0);
@@ -74,7 +74,7 @@ int main(void)
             if (i == 0 || i == 7) hex(what, f);
             if (i == 7) ok &= check("  decoded", k ? XOMBE_DSTAR : XOMBE_DMR, f, 1);
         }
-        hex(k ? "Radio's D-STAR silence" : "Radio's DMR silence", k ? ds_silence : dmr_silence);
+        hex(k ? "RadioHead's D-STAR silence" : "RadioHead's DMR silence", k ? ds_silence : dmr_silence);
     }
     printf("%s\n", ok ? "frames agree" : "FRAMES DISAGREE");
     return ok ? 0 : 1;

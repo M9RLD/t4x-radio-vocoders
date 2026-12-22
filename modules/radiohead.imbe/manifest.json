@@ -1,11 +1,11 @@
 {
-  "id": "radio.imbe",
+  "id": "radiohead.imbe",
   "name": "IMBE (mbelib-neo)",
   "version": "0.1.0",
   "description": "P25 Phase 1's IMBE in software, with mbelib-neo, for RadioHead: P25 without a vocoder stick",
-  "api": 9,
-  "exec": "radio.imbe",
-  "module_of": "radio",
+  "api": 13,
+  "exec": "radiohead.imbe",
+  "module_of": "radiohead",
   "category": "Radio",
   "permissions": [],
   "radio": { "role": "codec", "protocol": 1, "codecs": ["p25-imbe"] }

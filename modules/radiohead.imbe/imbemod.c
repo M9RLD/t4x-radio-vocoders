@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-/* radio.imbe: P25 Phase 1's IMBE in software, with mbelib-neo, as a codec
+/* radiohead.imbe: P25 Phase 1's IMBE in software, with mbelib-neo, as a codec
  * module of RadioHead (its MODULES.md). RadioHead starts this program with a
  * SEQPACKET socket on RADIO_MODULE_FD: JSON messages to agree what is wanted,
  * then one frame to a message, each answered in order. It ends when the
@@ -69,10 +69,10 @@ static void report(int c)
 {
     struct ch *h = &ch[c];
     if (h->n_enc)
-        fprintf(stderr, "radio.imbe: channel %d p25-imbe encoder: %lu frames, %.1f ms a frame, slowest %.1f ms\n", c,
+        fprintf(stderr, "radiohead.imbe: channel %d p25-imbe encoder: %lu frames, %.1f ms a frame, slowest %.1f ms\n", c,
                 h->n_enc, h->t_enc / h->n_enc, h->max_enc);
     if (h->n_dec)
-        fprintf(stderr, "radio.imbe: channel %d p25-imbe decoder: %lu frames, %.1f ms a frame, slowest %.1f ms\n", c,
+        fprintf(stderr, "radiohead.imbe: channel %d p25-imbe decoder: %lu frames, %.1f ms a frame, slowest %.1f ms\n", c,
                 h->n_dec, h->t_dec / h->n_dec, h->max_dec);
 }
 

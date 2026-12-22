@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-/* radio.xombe: DMR's and D-STAR's AMBE in software, with xombe, as a codec
- * module of the Radio app (Radio's MODULES.md). Radio starts this program
+/* radiohead.xombe: DMR's and D-STAR's AMBE in software, with xombe, as a codec
+ * module of RadioHead (RadioHead's MODULES.md). RadioHead starts this program
  * with a SEQPACKET socket on RADIO_MODULE_FD: JSON messages to agree what is
  * wanted, then one frame to a message, each answered in order. It ends when
- * Radio closes the socket.
+ * RadioHead closes the socket.
  *
  * Codecs: dmr-ambe, AMBE+2 2450 with FEC to 3600, the 72 bits a DMR voice
  * burst carries for each of its three frames (DVSI's rate 33), and
  * dstar-ambe, AMBE 2400 with FEC to 3600, as D-STAR carries it. xombe's
- * 9-byte frames are exactly these, most significant bit first, as Radio's.
+ * 9-byte frames are exactly these, most significant bit first, as RadioHead's.
  *
  * A channel is opened for a codec; it becomes an encoder or a decoder (or
  * both) with the first frame asked of it. xombe's encoder answers each frame
  * with the frame of the speech three calls earlier (four for D-STAR): the
- * first answers are the codec's silence, which is what Radio wants for its
+ * first answers are the codec's silence, which is what RadioHead wants for its
  * padding frame, and the last three of a transmission are not sent.
  *
  * Settings (the manifest's): "fast", the open-loop DMR quantiser, faster and
  * worse, on by default; "ns", the encoder's noise suppression, on. When a channel closes or is
  * reset, its frame count and time per frame go to standard error: the app log.
- * RADIO_XOMBE_STATS, if set, names a file of counts, for the tests. */
+ * RADIOHEAD_XOMBE_STATS, if set, names a file of counts, for the tests. */
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -93,10 +93,10 @@ static void report(int c)
 {
     struct ch *h = &ch[c];
     if (h->n_enc)
-        fprintf(stderr, "radio.xombe: channel %d %s encoder: %lu frames, %.1f ms a frame, slowest %.1f ms\n", c,
+        fprintf(stderr, "radiohead.xombe: channel %d %s encoder: %lu frames, %.1f ms a frame, slowest %.1f ms\n", c,
                 codec_name[h->codec], h->n_enc, h->t_enc / h->n_enc, h->max_enc);
     if (h->n_dec)
-        fprintf(stderr, "radio.xombe: channel %d %s decoder: %lu frames, %.1f ms a frame, slowest %.1f ms\n", c,
+        fprintf(stderr, "radiohead.xombe: channel %d %s decoder: %lu frames, %.1f ms a frame, slowest %.1f ms\n", c,
                 codec_name[h->codec], h->n_dec, h->t_dec / h->n_dec, h->max_dec);
 }
 
@@ -137,7 +137,7 @@ static void on_settings(const char *b, const char *e)
     char s[8];
     if (t48_json_str(t48_json_get(v, e, "fast"), e, s, sizeof s)) set_fast = !strcmp(s, "true");
     if (t48_json_str(t48_json_get(v, e, "ns"), e, s, sizeof s)) set_ns = !strcmp(s, "true");
-    fprintf(stderr, "radio.xombe: %s quantiser, noise suppression %s\n", set_fast ? "open-loop (fast)" : "closed-loop",
+    fprintf(stderr, "radiohead.xombe: %s quantiser, noise suppression %s\n", set_fast ? "open-loop (fast)" : "closed-loop",
             set_ns ? "on" : "off");
     stats();
 }
@@ -232,7 +232,7 @@ int main(void)
 {
     const char *f = getenv("RADIO_MODULE_FD");
     fd = f ? atoi(f) : 3;
-    stats_path = getenv("RADIO_XOMBE_STATS");
+    stats_path = getenv("RADIOHEAD_XOMBE_STATS");
     if (stats_path && !*stats_path) stats_path = NULL;
     say("{\"type\":\"register\",\"protocol\":1,\"role\":\"codec\",\"name\":\"xombe\",\"version\":\"" VERSION "\","
         "\"codecs\":[{\"codec\":\"dmr-ambe\",\"encode\":true,\"decode\":true},"
@@ -242,7 +242,7 @@ int main(void)
     for (;;) {
         ssize_t n = recv(fd, b, sizeof b - 1, 0);
         if (n < 0 && errno == EINTR) continue;
-        if (n <= 0) break;   /* Radio has closed it */
+        if (n <= 0) break;   /* RadioHead has closed it */
         if (b[0] == '{') { b[n] = 0; on_json((const char *)b, (size_t)n); }
         else if (n >= 4) on_frame(b, (size_t)n);
     }

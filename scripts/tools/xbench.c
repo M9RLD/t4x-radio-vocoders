@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-/* xbench: run a codec module as Radio does (MODULES.md) and time it. Starts
+/* xbench: run a codec module as RadioHead does (MODULES.md) and time it. Starts
  * MODULE with a SEQPACKET socket on descriptor 3, waits for its register,
  * hands it settings, opens channel 0 to encode and channel 1 to decode CODEC,
  * then for each 20 ms frame of IN (8 kHz 16-bit little-endian mono) asks for

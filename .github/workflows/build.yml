@@ -3,7 +3,7 @@
 # fetches and patches what it needs, such as xombe), tests each on this PC
 # (make test) and packs them into one feed. On main the feed (index.json, the
 # packages and a page) is published on GitHub Pages. A tag MODULE-vVERSION, such
-# as radio.xombe-v0.2.1, puts that module's package on a GitHub release.
+# as radiohead.xombe-v0.2.1, puts that module's package on a GitHub release.
 name: build
 
 on:

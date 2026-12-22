@@ -1,11 +1,11 @@
 {
-  "id": "radio.xombe",
+  "id": "radiohead.xombe",
   "name": "AMBE (xombe)",
   "version": "0.2.1",
-  "description": "DMR's and D-STAR's AMBE in software, with xombe, for the Radio app: DMR, YSF and D-STAR without a vocoder stick",
-  "api": 9,
-  "exec": "radio.xombe",
-  "module_of": "radio",
+  "description": "DMR's and D-STAR's AMBE in software, with xombe, for RadioHead: DMR, YSF and D-STAR without a vocoder stick",
+  "api": 13,
+  "exec": "radiohead.xombe",
+  "module_of": "radiohead",
   "category": "Radio",
   "permissions": [],
   "settings": [

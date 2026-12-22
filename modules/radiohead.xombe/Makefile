@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# radio.xombe, a codec module of the Radio app: DMR's AMBE+2 and D-STAR's AMBE
+# radiohead.xombe, a codec module of RadioHead: DMR's AMBE+2 and D-STAR's AMBE
 # in software, with xombe (MIT). xombe isn't kept here: xombe.mk clones it at a
 # pinned commit and applies patches/. Its LICENSE goes beside the program as
 # LICENSE.xombe. Needs T48_SDK, git, cmake and python3. The feed is made by
 # the top-level Makefile, from every module in modules/.
-#   make            build/arm/radio.xombe for the phone, build/host/radio.xombe for the simulator
+#   make            build/arm/radiohead.xombe for the phone, build/host/radiohead.xombe for the simulator
 #   make test       xcheck and an encode-decode run of each codec, on this PC
-#   make package    build/radio.xombe-VERSION.t48app
+#   make package    build/radiohead.xombe-VERSION.t48app
 #   make tools      xbench and xcheck, for the phone and this PC
-APP = radio.xombe
+APP = radiohead.xombe
 SRC = xombemod.c
 EXTRA = $(O)/LICENSE.xombe
 include $(T48_SDK)/share/t48/app.mk
@@ -23,8 +23,8 @@ $(O)/host/$(APP)/$(APP): $(O)/xombe-host/libxombe.a
 $(O)/host/$(APP)/$(APP): CFLAGS += $(XOMBE_INC) -I$(O)/xombe-host/include
 $(O)/host/$(APP)/$(APP): LDLIBS += $(O)/xombe-host/libxombe.a
 
-# tools, not in the package: xbench runs the module as Radio does and times
-# every answer; xcheck checks xombe's frames against Radio's
+# tools, not in the package: xbench runs the module as RadioHead does and times
+# every answer; xcheck checks xombe's frames against RadioHead's
 tools: $(O)/arm/tools/xbench $(O)/host/tools/xbench $(O)/arm/tools/xcheck $(O)/host/tools/xcheck
 $(O)/arm/tools/xbench: $(TOP)/scripts/tools/xbench.c
 	@mkdir -p $(@D)
